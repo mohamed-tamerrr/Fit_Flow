@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:fit_flow/features/splash/ui/views/splash_view.dart';
+import 'package:fit_flow/core/routing/app_router.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,10 +10,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp.router(
       title: 'FitFlow',
       debugShowCheckedModeBanner: false,
-      home: SplashView(),
+      routerConfig: AppRouter.router,
     );
   }
 }
