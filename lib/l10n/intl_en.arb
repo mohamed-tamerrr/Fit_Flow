@@ -1,0 +1,22 @@
+{
+  "@@locale": "en",
+  "appTitle": "FitFlow",
+  "elevateYourMovement": "ELEVATE YOUR MOVEMENT",
+  "selectYourGoal": "Select Your Goal",
+  "selectYourGoalSubtitle": "Customize your journey for precision\nperformance.",
+  "buildMuscleTitle": "Build Muscle",
+  "buildMuscleDescription": "Focus on hypertrophy and\nstrength.",
+  "getStrongTitle": "Get Strong",
+  "getStrongDescription": "Prioritize heavy lifting and power.",
+  "generalFitnessTitle": "General Fitness",
+  "generalFitnessDescription": "Balanced health and mobility.",
+  "weeklyAvailability": "Weekly Availability",
+  "twoDays": "2 Days",
+  "threeDays": "3 Days",
+  "fourDays": "4 Days",
+  "fivePlusDays": "5+ Days",
+  "recommended": "RECOMMENDED",
+  "optimalRecoveryCycle": "Optimal recovery cycle",
+  "continueButton": "Continue",
+  "changeLaterInProfile": "YOU CAN CHANGE THIS LATER IN PROFILE"
+}

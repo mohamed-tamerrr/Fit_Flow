@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:fit_flow/core/theme/colors.dart';
 import 'package:fit_flow/core/theme/styles.dart';
 import 'package:fit_flow/features/onboarding/ui/widgets/recommendation_card.dart';
+import 'package:fit_flow/generated/l10n.dart';
 
 class WeeklyAvailabilitySection extends StatefulWidget {
   const WeeklyAvailabilitySection({super.key});
@@ -20,7 +21,10 @@ class _WeeklyAvailabilitySectionState extends State<WeeklyAvailabilitySection> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 40),
-        Text('Weekly Availability', style: AppStyles.plusJakartaSans18Bold),
+        Text(
+          S.of(context).weeklyAvailability,
+          style: AppStyles.plusJakartaSans18Bold,
+        ),
         const SizedBox(height: 16),
         _DayPicker(
           selectedIndex: _selectedIndex,
@@ -46,7 +50,8 @@ class _DayPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const days = ['2 Days', '3 Days', '4 Days', '5+ Days'];
+    final s = S.of(context);
+    final days = [s.twoDays, s.threeDays, s.fourDays, s.fivePlusDays];
 
     return Container(
       padding: const EdgeInsets.all(5),

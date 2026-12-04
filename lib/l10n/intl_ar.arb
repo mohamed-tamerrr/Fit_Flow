@@ -1,0 +1,22 @@
+{
+  "@@locale": "ar",
+  "appTitle": "FitFlow",
+  "elevateYourMovement": "ارتقِ بحركتك",
+  "selectYourGoal": "اختر هدفك",
+  "selectYourGoalSubtitle": "خصّص رحلتك لتحقيق أداء\nدقيق.",
+  "buildMuscleTitle": "بناء العضلات",
+  "buildMuscleDescription": "التركيز على التضخيم\nوالقوة.",
+  "getStrongTitle": "زيادة القوة",
+  "getStrongDescription": "إعطاء الأولوية للأوزان الثقيلة والقوة.",
+  "generalFitnessTitle": "اللياقة العامة",
+  "generalFitnessDescription": "صحة متوازنة ومرونة حركية.",
+  "weeklyAvailability": "التفرغ الأسبوعي",
+  "twoDays": "يومان",
+  "threeDays": "3 أيام",
+  "fourDays": "4 أيام",
+  "fivePlusDays": "5+ أيام",
+  "recommended": "موصى به",
+  "optimalRecoveryCycle": "دورة تعافٍ مثالية",
+  "continueButton": "متابعة",
+  "changeLaterInProfile": "يمكنك تغيير ذلك لاحقًا من الملف الشخصي"
+}

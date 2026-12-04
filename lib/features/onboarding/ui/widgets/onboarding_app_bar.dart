@@ -1,6 +1,9 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fit_flow/core/localization/change_language_cubit.dart';
 import 'package:fit_flow/core/theme/colors.dart';
 import 'package:fit_flow/core/theme/styles.dart';
+import 'package:fit_flow/generated/l10n.dart';
 
 class OnboardingAppBar extends StatelessWidget {
   const OnboardingAppBar({super.key});
@@ -9,7 +12,7 @@ class OnboardingAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 64,
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 24),
       decoration: const BoxDecoration(
         color: AppColors.surfaceWhite,
         border: Border(bottom: BorderSide(color: AppColors.cardBorder)),
@@ -17,7 +20,7 @@ class OnboardingAppBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text('FitFlow', style: AppStyles.plusJakartaSans20Bold),
+          Text(S.of(context).appTitle, style: AppStyles.plusJakartaSans20Bold),
           const _LanguageDropdownButton(),
         ],
       ),
@@ -25,16 +28,8 @@ class OnboardingAppBar extends StatelessWidget {
   }
 }
 
-class _LanguageDropdownButton extends StatefulWidget {
+class _LanguageDropdownButton extends StatelessWidget {
   const _LanguageDropdownButton();
-
-  @override
-  State<_LanguageDropdownButton> createState() =>
-      _LanguageDropdownButtonState();
-}
-
-class _LanguageDropdownButtonState extends State<_LanguageDropdownButton> {
-  String _selectedLanguage = 'en';
 
   static const _languages = [
     (code: 'en', label: 'English'),
@@ -43,25 +38,39 @@ class _LanguageDropdownButtonState extends State<_LanguageDropdownButton> {
 
   @override
   Widget build(BuildContext context) {
+    final selectedLanguage = context
+        .watch<ChangeLanguageCubit>()
+        .state
+        .languageCode;
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: 12,
+        vertical: 6,
+      ),
       decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.cardBorder),
+        color: AppColors.iconBackground,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.radioBorder, width: 1.2),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
-          value: _selectedLanguage,
+          value: selectedLanguage,
           isDense: true,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(10),
           dropdownColor: AppColors.white,
-          icon: const Icon(
-            Icons.keyboard_arrow_down,
-            size: 18,
-            color: AppColors.mutedText,
+          icon: const Padding(
+            padding: EdgeInsetsDirectional.only(start: 4),
+            child: Icon(
+              Icons.keyboard_arrow_down_rounded,
+              size: 20,
+              color: AppColors.darkText,
+            ),
           ),
-          style: AppStyles.inter13SemiBold.copyWith(color: AppColors.mutedText),
+          style: AppStyles.inter13SemiBold.copyWith(
+            color: AppColors.darkText,
+            fontWeight: FontWeight.w700,
+          ),
           items: _languages
               .map(
                 (lang) => DropdownMenuItem<String>(
@@ -72,7 +81,7 @@ class _LanguageDropdownButtonState extends State<_LanguageDropdownButton> {
               .toList(),
           onChanged: (value) {
             if (value == null) return;
-            setState(() => _selectedLanguage = value);
+            context.read<ChangeLanguageCubit>().changeLanguage(value);
           },
         ),
       ),
